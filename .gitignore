@@ -1,0 +1,18 @@
+# Build output
+/server
+/bin/
+
+# Test and coverage output
+*.test
+*.out
+
+# OS and editor files
+.DS_Store
+.idea/
+.vscode/
+
+# Local working documents, kept out of the submitted repository
+# Pexip_Homework.pdf
+# homework-email.txt
+# PLAN.md
+# CLAUDE.md
