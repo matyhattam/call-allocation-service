@@ -124,7 +124,7 @@ func (a *Allocator) Allocate(callID, region string) (nodeID string, err error) {
 	// same call never count its load twice.
 	if c, ok := a.calls[callID]; ok {
 		if c.region != region {
-			return "", fmt.Errorf("%w: call %q is active in region %q", ErrRegionMismatch, callID, c.region)
+			return "", fmt.Errorf("%w: call %s is active in region %s", ErrRegionMismatch, callID, c.region)
 		}
 		return c.nodeID, nil
 	}
@@ -148,10 +148,10 @@ func (a *Allocator) Allocate(callID, region string) (nodeID string, err error) {
 	}
 
 	if !regionHasNodes {
-		return "", fmt.Errorf("%w: %q", ErrNoNodesInRegion, region)
+		return "", fmt.Errorf("%w: %s", ErrNoNodesInRegion, region)
 	}
 	if best == nil {
-		return "", fmt.Errorf("%w: %q", ErrNoCapacity, region)
+		return "", fmt.Errorf("%w: %s", ErrNoCapacity, region)
 	}
 
 	best.pending++
@@ -171,7 +171,7 @@ func (a *Allocator) EndCall(callID string) error {
 
 	c, ok := a.calls[callID]
 	if !ok {
-		return fmt.Errorf("%w: %q", ErrCallNotFound, callID)
+		return fmt.Errorf("%w: %s", ErrCallNotFound, callID)
 	}
 	delete(a.calls, callID)
 
