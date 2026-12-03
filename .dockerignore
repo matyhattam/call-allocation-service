@@ -1,0 +1,15 @@
+# Keep the build context to what the Dockerfile needs.
+.git
+.gitignore
+.dockerignore
+Dockerfile
+deploy/
+*.md
+*.pdf
+*.txt
+
+# Build and test output
+/server
+/bin/
+*.test
+*.out
